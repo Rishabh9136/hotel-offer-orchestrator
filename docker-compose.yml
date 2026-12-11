@@ -1,0 +1,48 @@
+
+services:
+  # Temporal server
+  temporal:
+    image: temporalio/temporal:latest
+    container_name: hotel-temporal
+    ports:
+      - "7233:7233"
+      - "8233:8233"
+    command: server start-dev --ip 0.0.0.0
+    restart: unless-stopped
+
+  # Redis database
+  redis:
+    image: redis:7
+    container_name: hotel-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  # Express application
+  app:
+    build: .
+    container_name: hotel-app
+    ports:
+      - "3000:3000"
+    environment:
+      TEMPORAL_ADDRESS: temporal:7233
+      REDIS_URL: redis://redis:6379
+    depends_on:
+      - temporal
+      - redis
+    restart: unless-stopped
+
+  # Temporal worker
+  worker:
+    build: .
+    container_name: hotel-worker
+    command: npm run worker
+    environment:
+      TEMPORAL_ADDRESS: temporal:7233
+      REDIS_URL: redis://redis:6379
+      SUPPLIER_BASE_URL: http://app:3000
+    depends_on:
+      - temporal
+      - redis
+      - app
+    restart: unless-stopped

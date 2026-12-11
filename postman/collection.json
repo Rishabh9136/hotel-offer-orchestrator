@@ -1,0 +1,72 @@
+
+{
+  "info": {
+    "name": "Hotel Offer Orchestrator",
+    "description": "API tests for the Hotel Offer Orchestrator assignment.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Supplier A Hotels",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/supplierA/hotels?city=delhi"
+      }
+    },
+    {
+      "name": "Supplier B Hotels",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/supplierB/hotels?city=delhi"
+      }
+    },
+    {
+      "name": "Get All Hotels",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/hotels?city=delhi"
+      }
+    },
+    {
+      "name": "Filter Hotels - Price Range",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/hotels?city=delhi&minPrice=9000&maxPrice=15000"
+      }
+    },
+    {
+      "name": "Filter Hotels - Minimum Price",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/hotels?city=delhi&minPrice=12000"
+      }
+    },
+    {
+      "name": "Filter Hotels - Maximum Price",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/hotels?city=delhi&maxPrice=11000"
+      }
+    },
+    {
+      "name": "Missing City - Validation",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/hotels"
+      }
+    }
+  ]
+}
