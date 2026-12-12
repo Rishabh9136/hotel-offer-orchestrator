@@ -57,7 +57,7 @@ hotel-offer-orchestrator/
 │   └── server.ts
 │
 ├── postman/
-│   └── Hotel Offer Orchestrator.postman_collection.json
+│   └── collection.json
 │
 ├── Dockerfile
 ├── docker-compose.yml

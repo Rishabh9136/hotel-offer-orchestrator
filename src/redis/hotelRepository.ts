@@ -19,6 +19,10 @@ export async function getHotelsByPrice(
             end
         end
 
+        if #result == 0 then
+            return "[]"
+        end
+
         return cjson.encode(result)
     `;
 

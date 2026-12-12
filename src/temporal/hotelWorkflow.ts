@@ -2,13 +2,14 @@
 import { proxyActivities } from "@temporalio/workflow";
 import * as activities from "./activities";
 
-const {
-    fetchSupplierA,
-    fetchSupplierB,
-    saveHotelsToRedis
-} = proxyActivities<typeof activities>({
-    startToCloseTimeout: "1 minute"
-});
+const { fetchSupplierA
+    , fetchSupplierB
+    , saveHotelsToRedis } = proxyActivities<typeof activities>({
+        startToCloseTimeout: "10 seconds",
+        retry: {
+            maximumAttempts: 2
+        }
+    });
 
 export async function hotelWorkflow(city: string) {
 
